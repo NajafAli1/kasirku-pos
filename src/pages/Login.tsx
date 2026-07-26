@@ -1,7 +1,12 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { FiCopy } from 'react-icons/fi'
+import { toast } from 'sonner'
 import { supabase } from '../services/supabaseClient'
 import { useAuth } from '../context/AuthContext'
+import { DEMO_ACCOUNT_EMAIL } from '../utils/demoMode'
+
+const DEMO_ACCOUNT_PASSWORD = 'AdminKasir123!'
 
 export default function Login() {
   const navigate = useNavigate()
@@ -33,6 +38,15 @@ export default function Login() {
     }
 
     navigate('/')
+  }
+
+  async function handleCopy(value: string, label: string) {
+    try {
+      await navigator.clipboard.writeText(value)
+      toast.success(`${label} disalin ke clipboard.`)
+    } catch {
+      toast.error('Gagal menyalin. Silakan salin manual.')
+    }
   }
 
   return (
@@ -76,6 +90,32 @@ export default function Login() {
             {isSubmitting ? 'Memproses...' : 'Masuk'}
           </button>
         </form>
+
+        <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-4 text-xs text-slate-600 dark:border-slate-700 dark:bg-slate-950/60 dark:text-slate-300">
+          <p className="font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Demo Access</p>
+
+          <div className="mt-3 flex items-center justify-between gap-2">
+            <span className="truncate">Email: <code className="font-mono text-slate-800 dark:text-slate-100">{DEMO_ACCOUNT_EMAIL}</code></span>
+            <button
+              type="button"
+              onClick={() => handleCopy(DEMO_ACCOUNT_EMAIL, 'Email')}
+              className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-300 px-2 py-1 text-[11px] font-medium text-slate-600 transition hover:border-brand-400 hover:text-brand-600 dark:border-slate-700 dark:text-slate-300 dark:hover:border-brand-500 dark:hover:text-brand-400"
+            >
+              <FiCopy className="h-3 w-3" /> Copy
+            </button>
+          </div>
+
+          <div className="mt-2 flex items-center justify-between gap-2">
+            <span className="truncate">Password: <code className="font-mono text-slate-800 dark:text-slate-100">{DEMO_ACCOUNT_PASSWORD}</code></span>
+            <button
+              type="button"
+              onClick={() => handleCopy(DEMO_ACCOUNT_PASSWORD, 'Password')}
+              className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-300 px-2 py-1 text-[11px] font-medium text-slate-600 transition hover:border-brand-400 hover:text-brand-600 dark:border-slate-700 dark:text-slate-300 dark:hover:border-brand-500 dark:hover:text-brand-400"
+            >
+              <FiCopy className="h-3 w-3" /> Copy
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   )

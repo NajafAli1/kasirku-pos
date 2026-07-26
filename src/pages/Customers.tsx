@@ -5,6 +5,8 @@ import { deleteCustomer, fetchCustomersPaged, upsertCustomer } from '../services
 import LoadingSkeleton from '../components/ui/LoadingSkeleton'
 import EmptyState from '../components/ui/EmptyState'
 import ConfirmDialog from '../components/ui/ConfirmDialog'
+import { DEMO_DELETE_BLOCKED_MESSAGE, isDemoAccountEmail } from '../utils/demoMode'
+import { useAuth } from '../context/AuthContext'
 import type { Customer } from '../types/customer'
 
 const defaultCustomer: Customer = {
@@ -23,6 +25,7 @@ function formatMemberSince(value?: string | null) {
 }
 
 export default function CustomersPage() {
+  const { user } = useAuth()
   const [customers, setCustomers] = useState<Customer[]>([])
   const [selectedCustomer, setSelectedCustomer] = useState<Customer>(defaultCustomer)
   const [isLoading, setIsLoading] = useState(true)
@@ -93,6 +96,10 @@ export default function CustomersPage() {
   }
 
   const handleDelete = (id: string) => {
+    if (isDemoAccountEmail(user?.email)) {
+      toast.error(DEMO_DELETE_BLOCKED_MESSAGE)
+      return
+    }
     setPendingDeleteId(id)
     setConfirmOpen(true)
   }

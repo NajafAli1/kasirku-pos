@@ -2,6 +2,16 @@
 
 KasirKu adalah aplikasi Point of Sale (POS) modern yang dibangun dengan React, Tailwind CSS, dan Supabase.
 
+## 🚀 Live Demo
+
+**URL**: https://kasirku-pos-swart.vercel.app
+
+**Demo Credentials**:
+- Email: `admin@kasirku.com`
+- Password: `AdminKasir123!`
+
+> Catatan: Aksi hapus data dinonaktifkan pada mode demo untuk menjaga ketersediaan data bagi pengunjung lain.
+
 ## Struktur Project
 
 - `src/` - kode sumber aplikasi

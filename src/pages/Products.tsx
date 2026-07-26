@@ -5,6 +5,8 @@ import { fetchCategories } from '../services/categoryService'
 import { deleteProduct, fetchProductsPaged, uploadProductImage, upsertProduct } from '../services/productService'
 import { formatCurrency, formatNumber } from '../utils/format'
 import { getCategoryIcon } from '../utils/categoryIcons'
+import { DEMO_DELETE_BLOCKED_MESSAGE, isDemoAccountEmail } from '../utils/demoMode'
+import { useAuth } from '../context/AuthContext'
 import ProductForm from '../components/ProductForm'
 import LoadingSkeleton from '../components/ui/LoadingSkeleton'
 import EmptyState from '../components/ui/EmptyState'
@@ -26,6 +28,7 @@ const defaultProductPayload: ProductPayload = {
 const PAGE_SIZE = 8
 
 export default function Products() {
+  const { user } = useAuth()
   const [products, setProducts] = useState<Product[]>([])
   const [categories, setCategories] = useState<Category[]>([])
   const [selectedProduct, setSelectedProduct] = useState<ProductPayload>(defaultProductPayload)
@@ -126,6 +129,10 @@ export default function Products() {
   }
 
   const handleDeleteProduct = (id: string) => {
+    if (isDemoAccountEmail(user?.email)) {
+      toast.error(DEMO_DELETE_BLOCKED_MESSAGE)
+      return
+    }
     setPendingDeleteId(id)
     setConfirmOpen(true)
   }

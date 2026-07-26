@@ -7,6 +7,8 @@ import LoadingSkeleton from '../components/ui/LoadingSkeleton'
 import EmptyState from '../components/ui/EmptyState'
 import ConfirmDialog from '../components/ui/ConfirmDialog'
 import { CATEGORY_ICON_OPTIONS, getCategoryIcon } from '../utils/categoryIcons'
+import { DEMO_DELETE_BLOCKED_MESSAGE, isDemoAccountEmail } from '../utils/demoMode'
+import { useAuth } from '../context/AuthContext'
 import type { Category } from '../types/category'
 
 const defaultCategory: Category = {
@@ -18,6 +20,7 @@ const defaultCategory: Category = {
 }
 
 export default function Categories() {
+  const { user } = useAuth()
   const [categories, setCategories] = useState<Category[]>([])
   const [selectedCategory, setSelectedCategory] = useState<Category>(defaultCategory)
   const [isLoading, setIsLoading] = useState(true)
@@ -96,6 +99,10 @@ export default function Categories() {
   }
 
   const handleDelete = async (id: string) => {
+    if (isDemoAccountEmail(user?.email)) {
+      toast.error(DEMO_DELETE_BLOCKED_MESSAGE)
+      return
+    }
     setPendingDeleteId(id)
     setConfirmOpen(true)
   }

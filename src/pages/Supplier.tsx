@@ -5,6 +5,8 @@ import { deleteSupplier, fetchSuppliers, upsertSupplier } from '../services/supp
 import LoadingSkeleton from '../components/ui/LoadingSkeleton'
 import EmptyState from '../components/ui/EmptyState'
 import ConfirmDialog from '../components/ui/ConfirmDialog'
+import { DEMO_DELETE_BLOCKED_MESSAGE, isDemoAccountEmail } from '../utils/demoMode'
+import { useAuth } from '../context/AuthContext'
 import type { Supplier } from '../types/supplier'
 
 const defaultSupplier: Supplier = {
@@ -18,6 +20,7 @@ const defaultSupplier: Supplier = {
 }
 
 export default function SupplierPage() {
+  const { user } = useAuth()
   const [suppliers, setSuppliers] = useState<Supplier[]>([])
   const [selectedSupplier, setSelectedSupplier] = useState<Supplier>(defaultSupplier)
   const [isLoading, setIsLoading] = useState(true)
@@ -89,6 +92,10 @@ export default function SupplierPage() {
   }
 
   const handleDelete = (id: string) => {
+    if (isDemoAccountEmail(user?.email)) {
+      toast.error(DEMO_DELETE_BLOCKED_MESSAGE)
+      return
+    }
     setPendingDeleteId(id)
     setConfirmOpen(true)
   }
